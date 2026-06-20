@@ -1,0 +1,1311 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Waka Stratton | Strength, Conditioning & Hybrid Performance Coach</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome for Premium Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- GSAP Core & ScrollTrigger -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Anton', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            red: '#FF3E1B', // High-voltage athletic crimson-orange for Waka
+                            neonRed: '#FF6340',
+                            dark: '#030303', // Deep cosmic black
+                            panel: '#090909', // Smooth dark panel background
+                            card: '#121212', // Lighter container black
+                            gray: '#8E8E93',
+                            border: '#1F1F1F'
+                        }
+                    },
+                    boxShadow: {
+                        'neon': '0 0 25px rgba(255, 62, 27, 0.2)',
+                        'neon-strong': '0 0 40px rgba(255, 62, 27, 0.45)',
+                        'panel-shadow': '0 30px 60px rgba(0,0,0,0.8)'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #030303;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        /* Ambient glows mimicking high-end sports design (reminiscent of image_a4943b.jpg) */
+        .crimson-glow {
+            background: radial-gradient(circle at 50% 50%, rgba(255, 62, 27, 0.15) 0%, transparent 70%);
+        }
+
+        .crimson-glow-strong {
+            background: radial-gradient(circle at 50% 50%, rgba(255, 62, 27, 0.25) 0%, transparent 60%);
+        }
+
+        /* 3D Glassmorphic Panels */
+        .glass-panel {
+            background: rgba(14, 14, 14, 0.65);
+            backdrop-filter: blur(25px);
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+        }
+
+        .glass-panel:hover {
+            border-color: rgba(255, 62, 27, 0.25);
+            background: rgba(20, 20, 20, 0.8);
+            box-shadow: 0 20px 40px rgba(255, 62, 27, 0.05);
+        }
+
+        /* Premium Text Stroke background effects */
+        .text-stroke {
+            color: transparent;
+            -webkit-text-stroke: 2px rgba(255, 255, 255, 0.05);
+            transition: -webkit-text-stroke 0.4s ease;
+        }
+        
+        .text-stroke:hover {
+            -webkit-text-stroke: 2px rgba(255, 62, 27, 0.15);
+        }
+
+        /* 3D Perspective Tilt Mechanics for Cards */
+        .tilt-card-container {
+            perspective: 1000px;
+        }
+
+        .tilt-card {
+            transition: transform 0.15s ease-out, border-color 0.3s, box-shadow 0.3s;
+            transform-style: preserve-3d;
+        }
+
+        /* Floating Animation for 3D Cards */
+        @keyframes floating {
+            0% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(0.5deg); }
+            100% { transform: translateY(0px) rotate(0deg); }
+        }
+
+        .float-card-slow {
+            animation: floating 6s ease-in-out infinite;
+        }
+
+        .float-card-delayed {
+            animation: floating 8s ease-in-out infinite;
+            animation-delay: 1.5s;
+        }
+
+        /* Custom Animated Button Line scanner */
+        .btn-scanner::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 50%;
+            height: 100%;
+            background: linear-gradient(to right, transparent, rgba(255, 255, 255, 0.15), transparent);
+            transform: skewX(-25deg);
+            transition: 0.75s;
+        }
+
+        .btn-scanner:hover::after {
+            left: 120%;
+        }
+
+        /* Custom Scrollbar aesthetics */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #030303;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #FF3E1B;
+            border-radius: 4px;
+        }
+
+        /* Link hover lines */
+        .text-link-animated {
+            position: relative;
+        }
+        .text-link-animated::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            transform: scaleX(0);
+            height: 2px;
+            bottom: -4px;
+            left: 0;
+            background-color: #FF3E1B;
+            transform-origin: bottom right;
+            transition: transform 0.3s ease-out;
+        }
+        .text-link-animated:hover::after {
+            transform: scaleX(1);
+            transform-origin: bottom left;
+        }
+
+        /* Image mask overlays */
+        .coach-mask {
+            mask-image: linear-gradient(to bottom, black 50%, transparent 95%);
+            -webkit-mask-image: linear-gradient(to bottom, black 50%, transparent 95%);
+        }
+
+        /* Initial hidden state for scroll animations */
+        .reveal-up {
+            opacity: 0;
+            transform: translateY(60px);
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-brand-red selection:text-white overflow-x-hidden">
+
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-500 py-6 border-b border-white/5 bg-brand-dark/80 backdrop-blur-md">
+        <div class="max-w-7xl mx-auto px-6 md:px-12 flex justify-between items-center">
+            <div class="flex items-center gap-3 group cursor-pointer">
+                <div class="relative w-10 h-10 flex items-center justify-center bg-brand-red rounded-xl shadow-neon group-hover:scale-110 transition-transform duration-300">
+                    <i class="fa-solid fa-bolt text-white text-lg animate-pulse"></i>
+                    <div class="absolute inset-0 rounded-xl bg-brand-red blur opacity-40 group-hover:opacity-75 transition-opacity"></div>
+                </div>
+                <span class="font-display tracking-wider text-2xl uppercase">WAKA<span class="text-brand-red">STRATTON</span></span>
+            </div>
+            
+            <div class="hidden lg:flex gap-10 text-xs font-bold text-gray-300 tracking-widest uppercase items-center">
+                <a href="#gap" class="text-link-animated hover:text-white transition-colors">The Gap</a>
+                <a href="#proof" class="text-link-animated hover:text-white transition-colors">Transformations</a>
+                <a href="#method" class="text-link-animated hover:text-white transition-colors">The Protocol</a>
+                <a href="#offer" class="text-link-animated hover:text-white transition-colors">The Deliverables</a>
+                <a href="#calculator" class="text-link-animated hover:text-white transition-colors">Performance Audit</a>
+                <a href="#faq" class="text-link-animated hover:text-white transition-colors">Objections</a>
+            </div>
+
+            <div>
+                <a href="#apply" class="relative group inline-flex items-center justify-center px-6 py-3 overflow-hidden font-bold rounded-lg text-xs uppercase tracking-widest text-white bg-brand-red shadow-neon hover:shadow-neon-strong transition-all duration-300 btn-scanner">
+                    <span class="absolute inset-0 w-full h-full transition duration-300 ease-out transform -translate-x-full bg-red-700 group-hover:translate-x-0"></span>
+                    <span class="relative flex items-center gap-2">Apply Now <i class="fa-solid fa-angle-right text-xs group-hover:translate-x-1 transition-transform"></i></span>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <section class="relative min-h-screen flex items-center justify-center pt-28 pb-16 overflow-hidden">
+        
+        <!-- Premium atmospheric studio gradients -->
+        <div class="absolute top-12 right-1/4 w-[600px] h-[600px] crimson-glow-strong opacity-45 rounded-full filter blur-[120px] pointer-events-none"></div>
+        <div class="absolute bottom-10 left-10 w-96 h-96 crimson-glow opacity-35 rounded-full filter blur-[100px] pointer-events-none"></div>
+        <div class="absolute inset-0 bg-gradient-to-t from-brand-dark via-brand-dark/20 to-brand-dark pointer-events-none"></div>
+
+        <!-- Dynamic Brand Typography Backdrop Watermark -->
+        <div class="absolute top-1/3 left-0 w-full text-center select-none pointer-events-none overflow-hidden z-0 hidden lg:block">
+            <h2 class="text-[25rem] font-display text-stroke tracking-widest uppercase leading-none opacity-5">WAKA</h2>
+        </div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-6 md:px-12 grid lg:grid-cols-12 gap-12 items-center w-full">
+            
+            <!-- Hero Left: Strategic Headlines & Copy -->
+            <div id="hero-text-container" class="lg:col-span-6 space-y-8 text-left">
+                <div class="inline-flex items-center gap-2 px-4 py-2 border border-brand-red/30 bg-brand-red/5 rounded-full backdrop-blur-md">
+                    <span class="w-2 h-2 rounded-full bg-brand-red animate-ping"></span>
+                    <span class="text-xs font-bold text-brand-neonRed uppercase tracking-widest">Strength & Conditioning Specialist</span>
+                </div>
+                
+                <h1 class="font-display text-6xl md:text-8xl lg:text-9xl leading-[0.85] uppercase tracking-tighter">
+                    BUILD HYBRID <br> 
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-white via-brand-neonRed to-brand-red relative">
+                        CAPABILITY
+                        <span class="absolute bottom-1 left-0 w-full h-[3px] bg-gradient-to-r from-brand-red to-transparent rounded"></span>
+                    </span>
+                </h1>
+
+                <p class="text-lg md:text-xl text-gray-400 max-w-xl font-light leading-relaxed border-l-2 border-brand-red/50 pl-6">
+                    Master weighted calisthenics, build a relentless engine on the rower, and shatter running benchmarks. Supportive, metrics-driven online coaching built to unlock absolute physical strength and unstoppable performance.
+                </p>
+
+                <div class="flex flex-col sm:flex-row gap-5 pt-4 items-stretch sm:items-center">
+                    <a href="https://form.typeform.com/to/CakQ2ICq" target="_blank" class="btn-scanner relative bg-brand-red hover:bg-red-700 text-center py-4 px-10 rounded-lg font-bold uppercase tracking-widest text-sm shadow-neon hover:shadow-neon-strong transition-all duration-300">
+                        Apply For Coaching 👇🏽
+                    </a>
+                    <a href="#proof" class="border border-white/10 hover:border-brand-red hover:bg-brand-red/5 text-center py-4 px-8 rounded-lg font-bold uppercase tracking-widest text-xs text-white transition-all duration-300">
+                        View Transformations
+                    </a>
+                </div>
+
+                <!-- Trust indicators -->
+                <div class="flex items-center gap-4 pt-6">
+                    <div class="flex -space-x-3">
+                        <img class="w-11 h-11 rounded-full border-2 border-brand-dark object-cover" src="https://images.unsplash.com/photo-1548690312-e3b507d8c110?auto=format&fit=crop&w=120&q=80" alt="Athlete 1">
+                        <img class="w-11 h-11 rounded-full border-2 border-brand-dark object-cover" src="https://images.unsplash.com/photo-1507398941214-572c25f4b1dc?auto=format&fit=crop&w=120&q=80" alt="Athlete 2">
+                        <img class="w-11 h-11 rounded-full border-2 border-brand-dark object-cover" src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=120&q=80" alt="Athlete 3">
+                    </div>
+                    <div class="text-xs text-gray-400 font-semibold uppercase tracking-wider">
+                        <span class="text-white font-bold block text-sm">Join the Engine Room</span>
+                        Coordinating Strength, Power, & Cardiovascular Longevity
+                    </div>
+                </div>
+            </div>
+
+            <!-- Hero Right: Dynamic Trainer Portrait cutout with floating glass badges (matches image_a4943b.jpg layout) -->
+            <div id="hero-image-container" class="lg:col-span-6 relative flex items-center justify-center mt-12 lg:mt-0">
+                
+                <!-- Glowing layout geometry behind Portrait -->
+                <div class="absolute w-[350px] h-[350px] md:w-[450px] md:h-[450px] rounded-full border border-brand-red/15 animate-pulse pointer-events-none"></div>
+                <div class="absolute w-[450px] h-[450px] md:w-[550px] md:h-[550px] rounded-full border border-brand-red/5 pointer-events-none"></div>
+                
+                <!-- Portrait Image placeholder structured to match design perfectly -->
+                <div class="relative z-10 w-full max-w-[480px]">
+                    <img src="profile-image.jpg" 
+                         alt="Coach Waka Stratton" 
+                         class="w-full h-auto object-cover rounded-3xl coach-mask drop-shadow-[0_0_50px_rgba(255,62,27,0.15)] relative z-10">
+                </div>
+
+                <!-- Floating Glass Badge 1 -->
+                <div class="float-card-slow absolute top-[10%] left-[-5%] z-20 glass-panel p-5 rounded-2xl max-w-[160px] border border-white/5">
+                    <div class="flex items-center gap-2 mb-2">
+                        <div class="w-8 h-8 rounded-lg bg-brand-red/10 flex items-center justify-center text-brand-red">
+                            <i class="fa-solid fa-dumbbell"></i>
+                        </div>
+                        <span class="text-[9px] font-bold text-gray-400 uppercase tracking-widest">WEIGHTED</span>
+                    </div>
+                    <h3 class="font-display text-4xl text-white">1:1</h3>
+                    <p class="text-[9px] text-gray-400 uppercase tracking-wider mt-1 leading-normal">Calisthenics & Power Audits</p>
+                </div>
+
+                <!-- Floating Glass Badge 2 -->
+                <div class="float-card-delayed absolute bottom-[20%] right-[-5%] z-20 glass-panel p-5 rounded-2xl max-w-[160px] border border-white/5">
+                    <div class="flex items-center gap-2 mb-2">
+                        <div class="w-8 h-8 rounded-lg bg-brand-red/10 flex items-center justify-center text-brand-red">
+                            <i class="fa-solid fa-users"></i>
+                        </div>
+                        <span class="text-[9px] font-bold text-brand-neonRed uppercase tracking-widest">AUDIENCE</span>
+                    </div>
+                    <h3 class="font-display text-4xl text-white">1,330+</h3>
+                    <p class="text-[9px] text-gray-400 uppercase tracking-wider mt-1 leading-normal">Unstoppable Community Athletes</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="gap" class="py-28 bg-brand-panel relative z-10 border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-6 md:px-12">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-xs font-bold text-brand-red uppercase tracking-widest block mb-3">The Diagnostic Reset</span>
+                <h2 class="font-display text-5xl md:text-7xl uppercase leading-tight">WHY STANDARD ROUTINES <br><span class="text-brand-red">PLATEAU HYBRID ENGINES</span></h2>
+                <p class="text-gray-400 mt-6 leading-relaxed text-base md:text-lg">
+                    Chasing bodyweight pull-ups, distance running, and rowing splits blindly ruins progress. Combining massive loading with extreme cardiovascular strain requires supportive, progressive variables to save your recovery and joints.
+                </p>
+            </div>
+
+            <!-- Interactive Diagnostic Selection Deck to engage user -->
+            <div class="mb-12 max-w-2xl mx-auto bg-brand-dark p-2 rounded-xl border border-white/5 flex gap-2 justify-between">
+                <button onclick="focusPainPoint('travel')" id="btn-pain-travel" class="pain-tab-btn flex-1 py-3 text-xs font-bold uppercase tracking-widest rounded-lg transition-all text-white bg-brand-red shadow-neon">
+                    <i class="fa-solid fa-triangle-exclamation mr-2"></i> Joint Friction
+                </button>
+                <button onclick="focusPainPoint('deficit')" id="btn-pain-deficit" class="pain-tab-btn flex-1 py-3 text-xs font-bold uppercase tracking-widest rounded-lg transition-all text-gray-400 hover:text-white hover:bg-white/5">
+                    <i class="fa-solid fa-heart-circle-xmark mr-2"></i> Flat Engine
+                </button>
+                <button onclick="focusPainPoint('audit')" id="btn-pain-audit" class="pain-tab-btn flex-1 py-3 text-xs font-bold uppercase tracking-widest rounded-lg transition-all text-gray-400 hover:text-white hover:bg-white/5">
+                    <i class="fa-solid fa-skull-crossbones mr-2"></i> Fatigue Clashes
+                </button>
+            </div>
+
+            <!-- Pain Points Cards Grid - High visual density with active tilt mechanism -->
+            <div class="grid md:grid-cols-3 gap-8 tilt-card-container">
+                
+                <!-- Pain Point 1: Joint Friction -->
+                <div id="pain-card-travel" class="pain-point-card tilt-card group relative p-8 rounded-2xl bg-brand-card border-2 border-brand-red/30 shadow-neon transition-all duration-300 flex flex-col justify-between min-h-[420px]" onmousemove="handleTilt(event, this)" onmouseleave="resetTilt(this)">
+                    <div>
+                        <div class="absolute top-0 right-0 w-24 h-24 bg-brand-red/5 blur-xl group-hover:bg-brand-red/15 transition-all rounded-full"></div>
+                        <div class="flex justify-between items-start mb-6">
+                            <div class="w-12 h-12 flex items-center justify-center bg-red-500/10 text-brand-red rounded-xl">
+                                <i class="fa-solid fa-ban text-2xl animate-pulse"></i>
+                            </div>
+                            <span class="text-[10px] bg-red-500/10 text-brand-red border border-brand-red/20 font-mono font-bold px-2 py-1 rounded">JOINT STRESS</span>
+                        </div>
+                        <h3 class="font-display text-2xl uppercase tracking-wide mb-3">Unprepared Connective Tissue</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed mb-6">
+                            Heavily loading weighted dips and pull-ups without dynamic tendon adaptation causes elbow, wrist, and shoulder friction. High force demands structural preparation.
+                        </p>
+                    </div>
+                    
+                    <div class="border-t border-white/5 pt-4 space-y-2 mt-auto">
+                        <span class="text-[10px] font-bold text-gray-500 uppercase tracking-widest block">Primary Failures Detected</span>
+                        <div class="grid grid-cols-2 gap-2 text-xs font-semibold text-gray-400">
+                            <span class="flex items-center gap-1.5"><i class="fa-solid fa-xmark text-brand-red text-[10px]"></i> Tendinitis risks</span>
+                            <span class="flex items-center gap-1.5"><i class="fa-solid fa-xmark text-brand-red text-[10px]"></i> Poor scapula flow</span>
+                            <span class="flex items-center gap-1.5"><i class="fa-solid fa-xmark text-brand-red text-[10px]"></i> Spinal friction</span>
+                            <span class="flex items-center gap-1.5"><i class="fa-solid fa-xmark text-brand-red text-[10px]"></i> Static workloads</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pain Point 2: Flat Engine -->
+                <div id="pain-card-deficit" class="pain-point-card tilt-card group relative p-8 rounded-2xl bg-brand-card border border-white/5 hover:border-brand-red/30 transition-all duration-300 flex flex-col justify-between min-h-[420px]" onmousemove="handleTilt(event, this)" onmouseleave="resetTilt(this)">
+                    <div>
+                        <div class="absolute top-0 right-0 w-24 h-24 bg-brand-red/5 blur-xl group-hover:bg-brand-red/15 transition-all rounded-full"></div>
+                        <div class="flex justify-between items-start mb-6">
+                            <div class="w-12 h-12 flex items-center justify-center bg-red-500/10 text-brand-red rounded-xl">
+                                <i class="fa-solid fa-wave-square text-2xl animate-pulse"></i>
+                            </div>
+                            <span class="text-[10px] bg-yellow-500/10 text-yellow-500 border border-yellow-500/20 font-mono font-bold px-2 py-1 rounded">AEROBIC PLATEAU</span>
+                        </div>
+                        <h3 class="font-display text-2xl uppercase tracking-wide mb-3">Improper Endurance Pacing</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed mb-6">
+                            Going all-out on every rowing and running session spikes fatigue without remodeling your systemic aerobic ceiling. Real conditioning requires strict zone calibration.
+                        </p>
+                    </div>
+
+                    <div class="border-t border-white/5 pt-4 space-y-2 mt-auto">
+                        <span class="text-[10px] font-bold text-gray-500 uppercase tracking-widest block">Physiological Impact Rating</span>
+                        <div class="w-full bg-white/5 h-1.5 rounded-full overflow-hidden mb-2">
+                            <div id="deficit-impact-bar" data-width="85%" class="progress-bar bg-yellow-500 h-full w-0 transition-none"></div>
+                        </div>
+                        <div class="flex justify-between text-[10px] text-gray-400 font-bold uppercase tracking-wider">
+                            <span>Lactate Threshold: Low</span>
+                            <span>VO2 Max Decay: High</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pain Point 3: Fatigue Clashes -->
+                <div id="pain-card-audit" class="pain-point-card tilt-card group relative p-8 rounded-2xl bg-brand-card border border-white/5 hover:border-brand-red/30 transition-all duration-300 flex flex-col justify-between min-h-[420px]" onmousemove="handleTilt(event, this)" onmouseleave="resetTilt(this)">
+                    <div>
+                        <div class="absolute top-0 right-0 w-24 h-24 bg-brand-red/5 blur-xl group-hover:bg-brand-red/15 transition-all rounded-full"></div>
+                        <div class="flex justify-between items-start mb-6">
+                            <div class="w-12 h-12 flex items-center justify-center bg-red-500/10 text-brand-red rounded-xl">
+                                <i class="fa-solid fa-arrows-split-up-and-left text-2xl animate-pulse"></i>
+                            </div>
+                            <span class="text-[10px] bg-brand-red/10 text-brand-red border border-brand-red/20 font-mono font-bold px-2 py-1 rounded">RECOVERY CLASH</span>
+                        </div>
+                        <h3 class="font-display text-2xl uppercase tracking-wide mb-3">Clashing Power & Endurance</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed mb-6">
+                            Without continuous auditing of your CNS fatigue, heavy pull-ups, row sprints, and track repeats will cancel out your progress, resulting in dynamic loss of power.
+                        </p>
+                    </div>
+
+                    <div class="border-t border-white/5 pt-4 space-y-2 mt-auto">
+                        <span class="text-[10px] font-bold text-gray-500 uppercase tracking-widest block">System Obstacles</span>
+                        <div class="grid grid-cols-2 gap-2 text-xs font-semibold text-gray-400">
+                            <span class="flex items-center gap-1.5"><i class="fa-solid fa-triangle-exclamation text-yellow-500 text-[10px]"></i> Muscle wastage</span>
+                            <span class="flex items-center gap-1.5"><i class="fa-solid fa-triangle-exclamation text-yellow-500 text-[10px]"></i> Form decay</span>
+                            <span class="flex items-center gap-1.5"><i class="fa-solid fa-triangle-exclamation text-yellow-500 text-[10px]"></i> CNS depletion</span>
+                            <span class="flex items-center gap-1.5"><i class="fa-solid fa-triangle-exclamation text-yellow-500 text-[10px]"></i> Plateau lock</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Real-time Physiological Audit Panel under cards to lock user attention -->
+            <div class="mt-12 p-6 rounded-2xl bg-brand-card border border-white/5 relative overflow-hidden max-w-4xl mx-auto">
+                <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+                    <div class="space-y-1">
+                        <span class="text-xs font-bold text-brand-red uppercase tracking-widest">CNS STRESS MAPPER</span>
+                        <h4 class="font-display text-xl uppercase text-white">Anatomical Performance Projection Under Selected Strain</h4>
+                        <p id="pain-impact-text" class="text-xs text-brand-gray">Heavy progressive calisthenics loading paired with uncalculated rowing or running volume leads to high central nervous system depletion.</p>
+                    </div>
+                    <div class="w-full md:w-64 space-y-3">
+                        <div>
+                            <div class="flex justify-between text-[10px] text-gray-400 font-bold uppercase tracking-wider mb-1">
+                                <span>CNS Fatigue Level</span>
+                                <span id="pain-metric-1" class="text-brand-red font-mono">92%</span>
+                            </div>
+                            <div class="w-full bg-white/5 h-2 rounded-full overflow-hidden">
+                                <div id="pain-bar-1" class="bg-brand-red h-full w-[92%] transition-all duration-500"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-[10px] text-gray-400 font-bold uppercase tracking-wider mb-1">
+                                <span>Tendon Recovery Ratio</span>
+                                <span id="pain-metric-2" class="text-yellow-500 font-mono">31%</span>
+                            </div>
+                            <div class="w-full bg-white/5 h-2 rounded-full overflow-hidden">
+                                <div id="pain-bar-2" class="bg-yellow-500 h-full w-[31%] transition-all duration-500"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="proof" class="py-28 bg-brand-dark relative z-10 overflow-hidden">
+        <!-- Radial dynamic glowing accent -->
+        <div class="absolute inset-0 crimson-glow opacity-25"></div>
+
+        <div class="max-w-7xl mx-auto px-6 md:px-12 relative z-10">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-20">
+                <div>
+                    <span class="text-xs font-bold text-brand-red uppercase tracking-widest block mb-2">Quantifiable Progression</span>
+                    <h2 class="font-display text-5xl md:text-7xl uppercase leading-tight">ESTABLISHED <br><span class="text-brand-red">TRANSFORMATIONS</span></h2>
+                </div>
+                <p class="text-gray-400 max-w-md mt-6 md:mt-0 leading-relaxed font-light">
+                    Verifiable physical progression. Real-world athletes mastering raw bodyweight force, running speed, and rowing endurance.
+                </p>
+            </div>
+
+            <!-- Failsafe Side-by-Side Comparison Grid -->
+            <div class="grid lg:grid-cols-3 gap-8">
+                
+                <!-- Transformation Card 1 - Alexander K. -->
+                <div class="flex flex-col bg-brand-panel border border-white/5 rounded-2xl overflow-hidden hover:border-brand-red/30 transition-all duration-300">
+                    <!-- High-Trust Side-by-Side Split View -->
+                    <div class="grid grid-cols-2 gap-0.5 bg-black/40 p-2 h-[280px]">
+                        <!-- Before Visual -->
+                        <div class="relative rounded-l-lg overflow-hidden h-full group/img">
+                            <img src="https://images.unsplash.com/photo-1507398941214-572c25f4b1dc?auto=format&fit=crop&w=300&q=80" 
+                                 class="w-full h-full object-cover grayscale brightness-90 transition-transform duration-500 group-hover/img:scale-105" 
+                                 alt="Athlete Before">
+                            <span class="absolute bottom-3 left-3 bg-black/75 backdrop-blur-md text-[8px] font-bold text-gray-400 px-2 py-1 rounded uppercase tracking-widest">BEFORE</span>
+                        </div>
+                        <!-- After Visual -->
+                        <div class="relative rounded-r-lg overflow-hidden h-full group/img">
+                            <img src="https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?auto=format&fit=crop&w=300&q=80" 
+                                 class="w-full h-full object-cover transition-transform duration-500 group-hover/img:scale-105" 
+                                 alt="Athlete After">
+                            <span class="absolute bottom-3 right-3 bg-brand-red text-[8px] font-bold text-white px-2 py-1 rounded uppercase tracking-widest shadow-neon">WEEK 12</span>
+                        </div>
+                    </div>
+
+                    <!-- Client Summary & Key Performance Metrics -->
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <div class="flex justify-between items-start mb-3">
+                                <h3 class="font-display text-2xl uppercase tracking-wider text-white">Alexander K.</h3>
+                                <span class="text-xs bg-brand-red/10 text-brand-neonRed font-mono font-bold px-2 py-0.5 rounded">+45 Lbs Dips</span>
+                            </div>
+                            <p class="text-gray-400 text-xs italic leading-relaxed mb-6">
+                                "Balancing weighted pull-ups with a heavy rowing schedule seemed impossible. Waka customized my structure so my joints felt bulletproof while my cardiovascular engine skyrocketed."
+                            </p>
+                        </div>
+
+                        <!-- Progress Bar Metrics Layout -->
+                        <div class="border-t border-white/5 pt-4 space-y-3">
+                            <div class="flex justify-between text-[10px] text-gray-500 font-bold uppercase tracking-wider">
+                                <span>Weighted Load Added</span>
+                                <span class="text-brand-neonRed">+45 Lbs</span>
+                            </div>
+                            <div class="w-full bg-white/5 h-1 rounded-full overflow-hidden">
+                                <div data-width="85%" class="progress-bar bg-brand-red h-full w-0"></div>
+                            </div>
+                            <div class="flex justify-between text-[10px] text-gray-500 font-bold uppercase tracking-wider">
+                                <span>5K Run Time Improved</span>
+                                <span class="text-green-500">-3 Mins</span>
+                            </div>
+                            <div class="w-full bg-white/5 h-1 rounded-full overflow-hidden">
+                                <div data-width="65%" class="progress-bar bg-green-500 h-full w-0"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Transformation Card 2 - Sophia R. -->
+                <div class="flex flex-col bg-brand-panel border border-white/5 rounded-2xl overflow-hidden hover:border-brand-red/30 transition-all duration-300">
+                    <div class="grid grid-cols-2 gap-0.5 bg-black/40 p-2 h-[280px]">
+                        <div class="relative rounded-l-lg overflow-hidden h-full group/img">
+                            <img src="https://images.unsplash.com/photo-1518310383802-640c2de311b2?auto=format&fit=crop&w=300&q=80" 
+                                 class="w-full h-full object-cover grayscale brightness-90 transition-transform duration-500 group-hover/img:scale-105" 
+                                 alt="Athlete Before">
+                            <span class="absolute bottom-3 left-3 bg-black/75 backdrop-blur-md text-[8px] font-bold text-gray-400 px-2 py-1 rounded uppercase tracking-widest">BEFORE</span>
+                        </div>
+                        <div class="relative rounded-r-lg overflow-hidden h-full group/img">
+                            <img src="https://images.unsplash.com/photo-1548690312-e3b507d8c110?auto=format&fit=crop&w=300&q=80" 
+                                 class="w-full h-full object-cover transition-transform duration-500 group-hover/img:scale-105" 
+                                 alt="Athlete After">
+                            <span class="absolute bottom-3 right-3 bg-brand-red text-[8px] font-bold text-white px-2 py-1 rounded uppercase tracking-widest shadow-neon">WEEK 16</span>
+                        </div>
+                    </div>
+
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <div class="flex justify-between items-start mb-3">
+                                <h3 class="font-display text-2xl uppercase tracking-wider text-white">Sophia R.</h3>
+                                <span class="text-xs bg-brand-red/10 text-brand-neonRed font-mono font-bold px-2 py-0.5 rounded">Body recomp</span>
+                            </div>
+                            <p class="text-gray-400 text-xs italic leading-relaxed mb-6">
+                                "Waka completely re-engineered my biomechanics. We combined calisthenics with targeted aerobic running blocks. Reached my highest performance output with zero shoulder pain!"
+                            </p>
+                        </div>
+
+                        <div class="border-t border-white/5 pt-4 space-y-3">
+                            <div class="flex justify-between text-[10px] text-gray-500 font-bold uppercase tracking-wider">
+                                <span>Pull-Up Capacity</span>
+                                <span class="text-brand-neonRed">+8 Reps</span>
+                            </div>
+                            <div class="w-full bg-white/5 h-1 rounded-full overflow-hidden">
+                                <div class="bg-brand-red h-full w-[90%]"></div>
+                            </div>
+                            <div class="flex justify-between text-[10px] text-gray-500 font-bold uppercase tracking-wider">
+                                <span>Rowing Split (500m)</span>
+                                <span class="text-green-500">-12s</span>
+                            </div>
+                            <div class="w-full bg-white/5 h-1 rounded-full overflow-hidden">
+                                <div class="bg-green-500 h-full w-[100%]"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Transformation Card 3 - David J. -->
+                <div class="flex flex-col bg-brand-panel border border-white/5 rounded-2xl overflow-hidden hover:border-brand-red/30 transition-all duration-300">
+                    <div class="grid grid-cols-2 gap-0.5 bg-black/40 p-2 h-[280px]">
+                        <div class="relative rounded-l-lg overflow-hidden h-full group/img">
+                            <img src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&w=300&q=80" 
+                                 class="w-full h-full object-cover grayscale brightness-90 transition-transform duration-500 group-hover/img:scale-105" 
+                                 alt="Athlete Before">
+                            <span class="absolute bottom-3 left-3 bg-black/75 backdrop-blur-md text-[8px] font-bold text-gray-400 px-2 py-1 rounded uppercase tracking-widest">BEFORE</span>
+                        </div>
+                        <div class="relative rounded-r-lg overflow-hidden h-full group/img">
+                            <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=300&q=80" 
+                                 class="w-full h-full object-cover transition-transform duration-500 group-hover/img:scale-105" 
+                                 alt="Athlete After">
+                            <span class="absolute bottom-3 right-3 bg-brand-red text-[8px] font-bold text-white px-2 py-1 rounded uppercase tracking-widest shadow-neon">WEEK 8</span>
+                        </div>
+                    </div>
+
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <div class="flex justify-between items-start mb-3">
+                                <h3 class="font-display text-2xl uppercase tracking-wider text-white">David J.</h3>
+                                <span class="text-xs bg-brand-red/10 text-brand-neonRed font-mono font-bold px-2 py-0.5 rounded">+15 lbs muscle</span>
+                            </div>
+                            <p class="text-gray-400 text-xs italic leading-relaxed mb-6">
+                                "The supportive feedback loops and progressive calisthenics target methods made checks simple. Waka is an elite coach who actually understands true hybrid programming."
+                            </p>
+                        </div>
+
+                        <div class="border-t border-white/5 pt-4 space-y-3">
+                            <div class="flex justify-between text-[10px] text-gray-500 font-bold uppercase tracking-wider">
+                                <span>Tissue Density Added</span>
+                                <span class="text-green-500">+12 Lbs</span>
+                            </div>
+                            <div class="w-full bg-white/5 h-1 rounded-full overflow-hidden">
+                                <div class="bg-green-500 h-full w-[80%]"></div>
+                            </div>
+                            <div class="flex justify-between text-[10px] text-gray-500 font-bold uppercase tracking-wider">
+                                <span>Running VO2 Max Peak</span>
+                                <span class="text-brand-neonRed">+14%</span>
+                            </div>
+                            <div class="w-full bg-white/5 h-1 rounded-full overflow-hidden">
+                                <div class="bg-brand-red h-full w-[70%]"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="method" class="py-28 bg-brand-panel relative z-10 border-t border-b border-white/5">
+        <div class="max-w-7xl mx-auto px-6 md:px-12">
+            <div class="text-center max-w-2xl mx-auto mb-20">
+                <span class="text-xs font-bold text-brand-red uppercase tracking-widest block mb-2">Scientific Methodology</span>
+                <h2 class="font-display text-5xl md:text-7xl uppercase leading-tight">THE STRATTON <span class="text-brand-red">PROTOCOL</span></h2>
+                <p class="text-gray-400 mt-4 leading-relaxed">
+                    A supportive, high-tempo structure designed to coordinate maximum force output with elite cardiovascular efficiency. No friction. Just raw, systematic capability.
+                </p>
+            </div>
+
+            <!-- Intersecting 3-Step Grid with CSS Connection line -->
+            <div class="grid lg:grid-cols-3 gap-12 relative">
+                
+                <!-- Desktop visual line indicator -->
+                <div class="hidden lg:block absolute top-1/2 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-brand-red/20 to-transparent -translate-y-1/2 z-0"></div>
+
+                <!-- Step 1 Card -->
+                <div class="group relative p-8 rounded-2xl bg-brand-dark border border-white/5 hover:border-brand-red/30 transition-all duration-300 z-10">
+                    <div class="w-16 h-16 bg-brand-panel border border-brand-red/30 rounded-full flex items-center justify-center font-display text-2xl text-brand-red mb-8 mx-auto shadow-neon">
+                        01
+                    </div>
+                    <h3 class="font-display text-2xl uppercase tracking-wide text-center mb-4">CALISTHENICS PRIMING</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed text-center">
+                        We systematically audit your bodyweight and weighted leverages. Building solid joint integrity, correcting shoulder pathway friction, and setting base muscle patterns safely.
+                    </p>
+                </div>
+
+                <!-- Step 2 Card -->
+                <div class="group relative p-8 rounded-2xl bg-brand-dark border border-brand-red/50 hover:border-brand-red/80 transition-all duration-300 z-10">
+                    <div class="w-16 h-16 bg-brand-panel border border-brand-red/60 rounded-full flex items-center justify-center font-display text-2xl text-brand-red mb-8 mx-auto shadow-neon">
+                        02
+                    </div>
+                    <h3 class="font-display text-2xl uppercase tracking-wide text-center mb-4">AEROBIC REMODELING</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed text-center">
+                        Calibrating rowing metrics and running zone mechanics. We develop a robust, sustainable engine by managing your heart rate variables and lactic thresholds perfectly.
+                    </p>
+                </div>
+
+                <!-- Step 3 Card -->
+                <div class="group relative p-8 rounded-2xl bg-brand-dark border border-white/5 hover:border-brand-red/30 transition-all duration-300 z-10">
+                    <div class="w-16 h-16 bg-brand-panel border border-brand-red/30 rounded-full flex items-center justify-center font-display text-2xl text-brand-red mb-8 mx-auto shadow-neon">
+                        03
+                    </div>
+                    <h3 class="font-display text-2xl uppercase tracking-wide text-center mb-4">HYBRID INTEGRATION</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed text-center">
+                        Coordinating recovery variables dynamically. Learn how to mix massive calisthenics loads and high aerobic cardio volumes without hitches, injury, or central nervous burnout.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="offer" class="py-28 bg-brand-dark relative z-10">
+        <div class="max-w-7xl mx-auto px-6 md:px-12 grid lg:grid-cols-2 gap-16 items-center">
+            
+            <!-- Static Featured Image Panel -->
+            <div class="relative rounded-2xl overflow-hidden shadow-panel-shadow group bg-brand-card border border-white/10 min-h-[440px] flex items-center justify-center">
+                <img src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&w=1200&q=80" 
+                     alt="Athletic Conditioning Session" 
+                     class="w-full h-full object-cover brightness-75 transition-transform duration-700 group-hover:scale-105">
+                <div class="absolute inset-0 bg-gradient-to-t from-brand-dark via-brand-dark/20 to-transparent"></div>
+                <div class="absolute bottom-8 left-8">
+                    <span class="inline-block px-3 py-1 bg-brand-red text-white text-[10px] font-bold uppercase tracking-widest rounded mb-2">Hybrid Capability Focus</span>
+                    <h3 class="text-3xl font-display uppercase text-white">Advanced <br>Engine Remodeling</h3>
+                </div>
+            </div>
+
+            <!-- Detailed Content List -->
+            <div class="space-y-8">
+                <div>
+                    <span class="text-xs font-bold text-brand-red uppercase tracking-widest block mb-2">Premium Deliverables</span>
+                    <h2 class="font-display text-5xl md:text-7xl uppercase leading-tight">WHAT SECURES <br><span class="text-transparent bg-clip-text bg-gradient-to-r from-white to-brand-red">YOUR PERFORMANCE</span></h2>
+                </div>
+
+                <div class="space-y-6">
+                    <!-- Deliverable 1 -->
+                    <div class="flex gap-4 items-start p-4 rounded-xl hover:bg-white/5 transition-colors duration-300">
+                        <div class="bg-brand-red/10 text-brand-red p-3 rounded-lg text-xl">
+                            <i class="fa-solid fa-fire animate-pulse"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-lg uppercase tracking-wide text-white">Auto-regulated Nutrition Protocols</h4>
+                            <p class="text-gray-400 text-sm mt-1">Properly fueling both massive bodyweight output and high cardiovascular mileage. Custom macro and calorie targets designed for maximum performance recovery.</p>
+                        </div>
+                    </div>
+
+                    <!-- Deliverable 2 -->
+                    <div class="flex gap-4 items-start p-4 rounded-xl hover:bg-white/5 transition-colors duration-300">
+                        <div class="bg-brand-red/10 text-brand-red p-3 rounded-lg text-xl">
+                            <i class="fa-solid fa-mobile-screen"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-lg uppercase tracking-wide text-white">Full Program Tracking Portal</h4>
+                            <p class="text-gray-400 text-sm mt-1">Direct video guides for calisthenics form patterns, progress log systems, and step-by-step track/row schedules managed worldwide.</p>
+                        </div>
+                    </div>
+
+                    <!-- Deliverable 3 -->
+                    <div class="flex gap-4 items-start p-4 rounded-xl hover:bg-white/5 transition-colors duration-300">
+                        <div class="bg-brand-red/10 text-brand-red p-3 rounded-lg text-xl">
+                            <i class="fa-solid fa-comments"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-lg uppercase tracking-wide text-white">Direct Coach Supportive Feedback</h4>
+                            <p class="text-gray-400 text-sm mt-1">Priority feedback channel to audit loaded bodyweight leverage videos, run pacings, and CNS fatigue variables directly.</p>
+                        </div>
+                    </div>
+
+                    <!-- Deliverable 4 -->
+                    <div class="flex gap-4 items-start p-4 rounded-xl hover:bg-white/5 transition-colors duration-300">
+                        <div class="bg-brand-red/10 text-brand-red p-3 rounded-lg text-xl">
+                            <i class="fa-solid fa-video"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-lg uppercase tracking-wide text-white">Biweekly System Diagnostics</h4>
+                            <p class="text-gray-400 text-sm mt-1">Detailed biological audits, running pace adaptations, and load parameter checks to continuously overcome progression plateaus.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-16 bg-brand-panel text-center relative z-10 border-t border-b border-white/5">
+        <div class="max-w-7xl mx-auto px-6 md:px-12 flex flex-col md:flex-row items-center justify-between gap-10">
+            <span class="font-bold text-gray-500 uppercase tracking-widest text-xs">CERTIFIED HIGH-PERFORMANCE PARAMETERS:</span>
+            <div class="grid grid-cols-2 md:flex gap-12 text-gray-400 font-display text-2xl uppercase">
+                <div class="flex items-center gap-2 hover:text-brand-red transition-colors duration-300 cursor-pointer">
+                    <i class="fa-solid fa-award text-brand-red"></i> STRENGTH & CONDITIONING
+                </div>
+                <div class="flex items-center gap-2 hover:text-brand-red transition-colors duration-300 cursor-pointer">
+                    <i class="fa-solid fa-dumbbell text-brand-red"></i> WEIGHTED CALISTHENICS
+                </div>
+                <div class="flex items-center gap-2 hover:text-brand-red transition-colors duration-300 cursor-pointer">
+                    <i class="fa-solid fa-water text-brand-red"></i> ROWING SPECIALIST
+                </div>
+                <div class="flex items-center gap-2 hover:text-brand-red transition-colors duration-300 cursor-pointer">
+                    <i class="fa-solid fa-person-running text-brand-red"></i> RUNNING ENGINE
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="calculator" class="py-28 bg-brand-panel relative z-10 border-b border-white/5">
+        <div class="max-w-4xl mx-auto px-6 md:px-12">
+            <div class="text-center mb-16">
+                <span class="text-xs font-bold text-brand-red uppercase tracking-widest block mb-2">Immediate System Audit</span>
+                <h2 class="font-display text-5xl md:text-6xl uppercase leading-tight">CALCULATE METABOLIC <br><span class="text-brand-red">TARGET CEILINGS</span></h2>
+                <p class="text-gray-400 mt-4 text-sm md:text-base leading-relaxed">
+                    Estimate your daily energy needs and macro splits to support heavy calisthenics loading while maintaining high rowing and running outputs.
+                </p>
+            </div>
+
+            <!-- Glassmorphic Interactive Dashboard Design (Reference layout aesthetic of image_a49474.jpg) -->
+            <div class="glass-panel p-8 md:p-12 rounded-2xl border border-white/10 shadow-neon">
+                <div class="grid md:grid-cols-2 gap-8">
+                    <!-- Config Controls -->
+                    <div class="space-y-6">
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-gray-400 mb-2">Primary Performance Goal</label>
+                            <select id="calc-goal" onchange="calculateMetabolicMetrics()" class="w-full bg-brand-dark border border-white/10 rounded-lg px-4 py-3 text-white focus:outline-none transition-all appearance-none cursor-pointer">
+                                <option value="cut">Athletic Lean & VO2 Max Optimization</option>
+                                <option value="bulk">Strength & Muscle Tissue Hypertrophy</option>
+                                <option value="recomp">Hybrid Capability & CNS Stabilization</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-gray-400 mb-2">Current Bodyweight (Lbs)</label>
+                            <input type="number" id="calc-weight" value="180" oninput="calculateMetabolicMetrics()" class="w-full bg-brand-dark border border-white/10 rounded-lg px-4 py-3 text-white focus:outline-none transition-all">
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-gray-400 mb-2">Active Calisthenics & Cardio Load</label>
+                            <select id="calc-activity" onchange="calculateMetabolicMetrics()" class="w-full bg-brand-dark border border-white/10 rounded-lg px-4 py-3 text-white focus:outline-none transition-all appearance-none cursor-pointer">
+                                <option value="sedentary">Basic Calisthenics Routine</option>
+                                <option value="moderate">Strength + Row/Run (3-4x Weekly)</option>
+                                <option value="heavy">Elite Hybrid Conditioning (Daily Train)</option>
+                            </select>
+                        </div>
+
+                        <button type="button" onclick="calculateMetabolicMetrics()" class="btn-scanner relative overflow-hidden w-full bg-brand-red hover:bg-red-700 text-white font-display text-lg uppercase tracking-widest py-4 rounded-lg transition-all duration-300 shadow-neon">
+                            RE-CALCULATE METABOLICS
+                        </button>
+                    </div>
+
+                    <!-- Dynamic Visual Feedback Gauges -->
+                    <div class="flex flex-col justify-center items-center bg-brand-card rounded-2xl p-6 border border-white/5 relative overflow-hidden">
+                        <div class="absolute inset-0 bg-gradient-to-t from-brand-red/5 to-transparent pointer-events-none"></div>
+                        <span class="text-[10px] font-bold text-brand-red uppercase tracking-widest mb-4">Daily Performance Ceiling</span>
+                        
+                        <!-- Glowing circular metric display element -->
+                        <div class="relative w-40 h-40 flex flex-col justify-center items-center border-4 border-brand-red rounded-full shadow-neon mb-6 transition-transform duration-500 hover:scale-105">
+                            <span id="target-calories" class="font-display text-4xl text-white">2,450</span>
+                            <span class="text-[10px] font-bold text-gray-400 uppercase tracking-widest mt-1">CALORIES</span>
+                        </div>
+
+                        <div class="w-full space-y-3">
+                            <div class="flex justify-between text-xs text-gray-400 uppercase font-mono">
+                                <span>Protein Target:</span>
+                                <span id="target-protein" class="text-white font-bold">180g</span>
+                            </div>
+                            <div class="flex justify-between text-xs text-gray-400 uppercase font-mono">
+                                <span>Fueling Fats:</span>
+                                <span id="target-fat" class="text-white font-bold">68g</span>
+                            </div>
+                            <div class="flex justify-between text-xs text-gray-400 uppercase font-mono">
+                                <span>Engine Carbs:</span>
+                                <span id="target-carbs" class="text-white font-bold">280g</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="faq" class="py-28 bg-brand-dark relative z-10">
+        <div class="max-w-4xl mx-auto px-6 md:px-12">
+            <div class="text-center mb-16">
+                <span class="text-xs font-bold text-brand-red uppercase tracking-widest block mb-2">Eliminating Variables</span>
+                <h2 class="font-display text-5xl md:text-6xl uppercase text-center leading-tight">OBJECTIONS <span class="text-brand-red">SHATTERED</span></h2>
+            </div>
+            
+            <div class="space-y-4">
+                <!-- Accordion 1 -->
+                <div class="border border-white/5 rounded-2xl bg-brand-panel hover:border-brand-red/20 transition-all duration-300 overflow-hidden">
+                    <button class="w-full text-left p-6 flex justify-between items-center focus:outline-none transition-colors" onclick="toggleAccordion(this)">
+                        <span class="font-display text-xl uppercase tracking-wider text-white">How do I balance rowing/running with heavy calisthenics?</span>
+                        <i class="fa-solid fa-angle-down text-brand-red transition-transform duration-300"></i>
+                    </button>
+                    <div class="max-h-0 overflow-hidden transition-all duration-500 ease-out bg-brand-card">
+                        <p class="p-6 text-gray-400 text-sm leading-relaxed">
+                            It relies entirely on systematic auto-regulation. Your calisthenics sessions and aerobic rowing or running blocks are dynamically separated and scheduled to prevent overlapping muscle strain and CNS fatigue, keeping your connective tissues safe.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Accordion 2 -->
+                <div class="border border-white/5 rounded-2xl bg-brand-panel hover:border-brand-red/20 transition-all duration-300 overflow-hidden">
+                    <button class="w-full text-left p-6 flex justify-between items-center focus:outline-none transition-colors" onclick="toggleAccordion(this)">
+                        <span class="font-display text-xl uppercase tracking-wider text-white">Do I need extensive gym equipment?</span>
+                        <i class="fa-solid fa-angle-down text-brand-red transition-transform duration-300"></i>
+                    </button>
+                    <div class="max-h-0 overflow-hidden transition-all duration-500 ease-out bg-brand-card">
+                        <p class="p-6 text-gray-400 text-sm leading-relaxed">
+                            For Waka's calisthenics protocol, access to a pull-up bar, dip bar, and progressive loading options is key. For conditioning, access to a rowing machine and running routes is vital. However, programs are highly tailored around your current setup.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Accordion 3 -->
+                <div class="border border-white/5 rounded-2xl bg-brand-panel hover:border-brand-red/20 transition-all duration-300 overflow-hidden">
+                    <button class="w-full text-left p-6 flex justify-between items-center focus:outline-none transition-colors" onclick="toggleAccordion(this)">
+                        <span class="font-display text-xl uppercase tracking-wider text-white">Is this coaching suitable for bodyweight beginners?</span>
+                        <i class="fa-solid fa-angle-down text-brand-red transition-transform duration-300"></i>
+                    </button>
+                    <div class="max-h-0 overflow-hidden transition-all duration-500 ease-out bg-brand-card">
+                        <p class="p-6 text-gray-400 text-sm leading-relaxed">
+                            Absolutely. We scale bodyweight movements down to progressive foundation patterns before adding weighted calisthenics loads. Your running and rowing metrics are tailored directly to your current cardiovascular capabilities.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Accordion 4 -->
+                <div class="border border-white/5 rounded-2xl bg-brand-panel hover:border-brand-red/20 transition-all duration-300 overflow-hidden">
+                    <button class="w-full text-left p-6 flex justify-between items-center focus:outline-none transition-colors" onclick="toggleAccordion(this)">
+                        <span class="font-display text-xl uppercase tracking-wider text-white">How is support and form auditing handled?</span>
+                        <i class="fa-solid fa-angle-down text-brand-red transition-transform duration-300"></i>
+                    </button>
+                    <div class="max-h-0 overflow-hidden transition-all duration-500 ease-out bg-brand-card">
+                        <p class="p-6 text-gray-400 text-sm leading-relaxed">
+                            You record your weighted pull-up, dip, or rowing/running mechanics videos. Waka reviews these, detailing biomechanic adjustments via our premium, direct communication app, keeping you highly supported.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="apply" class="py-28 bg-brand-dark relative z-10 border-t border-brand-red/10">
+        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-2/3 h-px bg-gradient-to-r from-transparent via-brand-red to-transparent"></div>
+        
+        <div class="max-w-4xl mx-auto px-6 md:px-12">
+            <div class="text-center mb-16">
+                <span class="text-xs font-bold text-brand-red uppercase tracking-widest block mb-2">Secure Assessment</span>
+                <h2 class="font-display text-5xl md:text-7xl uppercase leading-tight">QUALIFY <span class="text-brand-red">FOR COACHING</span></h2>
+                <p class="text-gray-400 mt-4 text-sm md:text-base max-w-2xl mx-auto leading-relaxed">
+                    Due to the highly custom biomechanics audits and supportive, metrics-driven approach, Waka Stratton accepts a limited number of hybrid athletes monthly. Apply below.
+                </p>
+            </div>
+
+            <!-- Multi-step Interactive Intake System Form -->
+            <div class="glass-panel p-8 md:p-12 rounded-2xl border border-white/10 shadow-panel-shadow relative overflow-hidden">
+                <div class="absolute top-0 right-0 w-32 h-32 bg-brand-red/5 blur-3xl rounded-full"></div>
+                <div class="absolute bottom-0 left-0 w-32 h-32 bg-brand-red/5 blur-3xl rounded-full"></div>
+
+                <form id="qualifier-form" class="relative z-10 space-y-8" onsubmit="handleFormSubmission(event)">
+                    
+                    <!-- Progress visual indicator bar -->
+                    <div class="w-full bg-white/5 h-1 rounded-full overflow-hidden">
+                        <div id="form-progress-bar" class="bg-brand-red h-full w-[33%] transition-all duration-500"></div>
+                    </div>
+
+                    <!-- Step 1: Client Metadata -->
+                    <div id="step-1" class="space-y-6">
+                        <div class="flex justify-between items-center border-b border-white/10 pb-4">
+                            <span class="text-xs font-bold uppercase tracking-wider text-brand-red">01 / BASIC IDENTIFICATION</span>
+                            <span class="text-xs text-gray-500 font-mono">PHASE 1/3</span>
+                        </div>
+
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-xs font-bold uppercase text-gray-400 mb-2">Full Name</label>
+                                <input type="text" id="form-name" placeholder="Johnathan Doe" class="w-full bg-brand-dark border border-white/10 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-brand-red focus:ring-1 focus:ring-brand-red transition-all">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold uppercase text-gray-400 mb-2">Professional Email</label>
+                                <input type="email" id="form-email" placeholder="john@doeholdings.com" class="w-full bg-brand-dark border border-white/10 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-brand-red focus:ring-1 focus:ring-brand-red transition-all">
+                            </div>
+                        </div>
+
+                        <div class="pt-4">
+                            <button type="button" onclick="goToStep(2)" class="btn-scanner relative overflow-hidden w-full bg-brand-red hover:bg-red-700 text-white font-display text-lg uppercase tracking-widest py-4 rounded-lg transition-all duration-300 shadow-neon">
+                                CORE HYBRID GOALS <i class="fa-solid fa-arrow-right ml-2"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Step 2: Metric Specifics -->
+                    <div id="step-2" class="hidden space-y-6">
+                        <div class="flex justify-between items-center border-b border-white/10 pb-4">
+                            <span class="text-xs font-bold uppercase tracking-wider text-brand-red">02 / HYBRID CAPACITY STATS</span>
+                            <span class="text-xs text-gray-500 font-mono">PHASE 2/3</span>
+                        </div>
+
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-xs font-bold uppercase text-gray-400 mb-2">Target Body Weight or Performance Goal</label>
+                                <input type="text" id="form-target-weight" placeholder="e.g. +30 lbs dips, sub 20min 5k" class="w-full bg-brand-dark border border-white/10 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-brand-red focus:ring-1 focus:ring-brand-red transition-all">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold uppercase text-gray-400 mb-2">Current Activity Frequency</label>
+                                <select id="form-freq" class="w-full bg-brand-dark border border-white/10 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-brand-red focus:ring-1 focus:ring-brand-red transition-all appearance-none cursor-pointer">
+                                    <option>0-2 sessions per week</option>
+                                    <option>3-4 sessions per week</option>
+                                    <option>5+ sessions per week</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold uppercase text-gray-400 mb-2">What is your single greatest physical obstacle?</label>
+                            <textarea id="form-roadblock" rows="3" placeholder="E.g. complex flight schedules, shoulder tendon pain, balancing run/lift fatigue..." class="w-full bg-brand-dark border border-white/10 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-brand-red focus:ring-1 focus:ring-brand-red transition-all resize-none"></textarea>
+                        </div>
+
+                        <div class="flex gap-4 pt-4">
+                            <button type="button" onclick="goToStep(1)" class="w-1/3 border border-white/10 hover:border-white/30 text-white font-display text-lg uppercase tracking-widest py-4 rounded-lg transition-all duration-300">
+                                BACK
+                            </button>
+                            <button type="button" onclick="goToStep(3)" class="btn-scanner relative overflow-hidden w-2/3 bg-brand-red hover:bg-red-700 text-white font-display text-lg uppercase tracking-widest py-4 rounded-lg transition-all duration-300 shadow-neon">
+                                FINANCIAL ELIGIBILITY <i class="fa-solid fa-arrow-right ml-2"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Step 3: High-ticket verification -->
+                    <div id="step-3" class="hidden space-y-6">
+                        <div class="flex justify-between items-center border-b border-white/10 pb-4">
+                            <span class="text-xs font-bold uppercase tracking-wider text-brand-red">03 / INVESTMENT VERIFICATION</span>
+                            <span class="text-xs text-gray-500 font-mono">PHASE 3/3</span>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold uppercase text-gray-400 mb-2">Are you ready to commit financially to premium hybrid coaching?</label>
+                            <select id="form-budget" class="w-full bg-brand-dark border border-white/10 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-brand-red focus:ring-1 focus:ring-brand-red transition-all appearance-none cursor-pointer">
+                                <option value="ready">Yes, I am seeking premier execution and have a designated investment budget.</option>
+                                <option value="thinking">I am exploring online hybrid formats but require pricing reviews.</option>
+                                <option value="not-ready">No, I am currently searching only for basic standard workouts.</option>
+                            </select>
+                        </div>
+
+                        <p class="text-xs text-gray-500 leading-relaxed">
+                            *Qualified applications receive personal outreach via secure communication tools or verified email within 12 hours from Coach Waka Stratton personally. Prepare for systematic capability.
+                        </p>
+
+                        <div class="flex gap-4 pt-4">
+                            <button type="button" onclick="goToStep(2)" class="w-1/3 border border-white/10 hover:border-white/30 text-white font-display text-lg uppercase tracking-widest py-4 rounded-lg transition-all duration-300">
+                                BACK
+                            </button>
+                            <button type="submit" class="btn-scanner relative overflow-hidden w-2/3 bg-brand-red hover:bg-red-700 text-white font-display text-lg uppercase tracking-widest py-4 rounded-lg transition-all duration-300 shadow-neon-strong">
+                                SUBMIT ASSESSMENT DETAILS <i class="fa-solid fa-bolt ml-2"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Success View -->
+                    <div id="step-success" class="hidden text-center space-y-6 py-12">
+                        <div class="w-20 h-20 bg-brand-red/10 border border-brand-red/40 rounded-full flex items-center justify-center text-brand-red text-4xl mx-auto shadow-neon">
+                            <i class="fa-solid fa-circle-check animate-pulse"></i>
+                        </div>
+                        <h3 class="font-display text-4xl uppercase text-white">METRICS RECORDED</h3>
+                        <p class="text-gray-400 text-sm max-w-md mx-auto leading-relaxed">
+                            Your biological details have been registered into Waka's dynamic analysis engine. Waka will review your profile and initiate contact. Get ready to build real hybrid capacity.
+                        </p>
+                    </div>
+
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-brand-dark py-16 border-t border-white/5 relative z-10">
+        <div class="max-w-7xl mx-auto px-6 md:px-12 flex flex-col md:flex-row justify-between items-center gap-8">
+            <div class="flex items-center gap-3">
+                <i class="fa-solid fa-bolt text-brand-red text-2xl"></i>
+                <span class="font-display tracking-wider text-2xl uppercase">WAKA<span class="text-brand-red">STRATTON</span></span>
+            </div>
+            <div class="flex gap-6 text-xl">
+                <a href="https://www.instagram.com/wakastratton/" target="_blank" class="text-gray-400 hover:text-white transition-all duration-300 transform hover:scale-110"><i class="fa-brands fa-instagram"></i></a>
+                <a href="https://form.typeform.com/to/CakQ2ICq" target="_blank" class="text-gray-400 hover:text-white transition-all duration-300 transform hover:scale-110"><i class="fa-solid fa-file-invoice"></i></a>
+                <a href="https://www.instagram.com/wakastratton/" target="_blank" class="text-gray-400 hover:text-white transition-all duration-300 transform hover:scale-110"><i class="fa-solid fa-calendar-days"></i></a>
+            </div>
+            <div class="text-gray-500 text-xs font-mono">
+                &copy; 2026 WAKA STRATTON PERFORMANCE. HYBRID STRENGTH & CONDITIONING COACH. ALL RIGHTS RESERVED.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        window.onload = function() {
+            initScrollEffects();
+            initAnimations(); // New animation handler
+            calculateMetabolicMetrics();
+            initMagneticEffects();
+        }
+
+        // ==========================================
+        // GSAP SCROLL ANIMATIONS
+        // ==========================================
+        function initAnimations() {
+            gsap.registerPlugin(ScrollTrigger);
+
+            // General reveal-up animations for sections
+            gsap.utils.toArray(".reveal-up").forEach(el => {
+                gsap.fromTo(el, 
+                    { opacity: 0, y: 60 }, 
+                    { 
+                        opacity: 1, 
+                        y: 0, 
+                        duration: 0.8, 
+                        ease: "power3.out",
+                        scrollTrigger: {
+                            trigger: el,
+                            start: "top 85%",
+                            toggleActions: "play none none none"
+                        }
+                    }
+                );
+            });
+
+            // Progress Bar animations
+            gsap.utils.toArray(".progress-bar").forEach(bar => {
+                const targetWidth = bar.getAttribute('data-width') || '100%';
+                gsap.to(bar, {
+                    width: targetWidth,
+                    duration: 1.5,
+                    ease: "power2.out",
+                    scrollTrigger: {
+                        trigger: bar,
+                        start: "top 95%",
+                        toggleActions: "play none none none"
+                    }
+                });
+            });
+        }
+
+        // ==========================================
+        // SAFE CSS-BASED SCROLL TRANSITIONS
+        // ==========================================
+        function initScrollEffects() {
+            const navbar = document.getElementById('navbar');
+            
+            window.addEventListener('scroll', function() {
+                if (window.scrollY > 50) {
+                    navbar.classList.add('py-4', 'bg-brand-dark', 'shadow-[0_4px_30px_rgba(0,0,0,0.9)]', 'border-brand-red/10');
+                    navbar.classList.remove('py-6');
+                } else {
+                    navbar.classList.add('py-6');
+                    navbar.classList.remove('py-4', 'bg-brand-dark', 'shadow-[0_4px_30px_rgba(0,0,0,0.9)]', 'border-brand-red/10');
+                }
+            });
+        }
+
+        // ==========================================
+        // INTERACTIVE OBSTACLE DIAGNOSTICS
+        // ==========================================
+        function focusPainPoint(key) {
+            // Remove active classes from buttons
+            document.querySelectorAll('.pain-tab-btn').forEach(btn => {
+                btn.className = 'pain-tab-btn flex-1 py-3 text-xs font-bold uppercase tracking-widest rounded-lg transition-all text-gray-400 hover:text-white hover:bg-white/5';
+            });
+            // Remove highlighting borders from cards
+            document.querySelectorAll('.pain-point-card').forEach(card => {
+                card.className = 'pain-point-card tilt-card group relative p-8 rounded-2xl bg-brand-card border border-white/5 hover:border-brand-red/30 transition-all duration-300 flex flex-col justify-between min-h-[420px]';
+            });
+
+            const activeBtn = document.getElementById('btn-pain-' + key);
+            const activeCard = document.getElementById('pain-card-' + key);
+
+            // Highlight chosen button & card
+            if (activeBtn) {
+                activeBtn.className = 'pain-tab-btn flex-1 py-3 text-xs font-bold uppercase tracking-widest rounded-lg transition-all text-white bg-brand-red shadow-neon';
+            }
+            if (activeCard) {
+                activeCard.className = 'pain-point-card tilt-card group relative p-8 rounded-2xl bg-brand-card border-2 border-brand-red/40 shadow-neon transition-all duration-300 flex flex-col justify-between min-h-[420px]';
+            }
+
+            // Update bottom audit logs dynamically
+            const logText = document.getElementById('pain-impact-text');
+            const p1 = document.getElementById('pain-metric-1');
+            const p2 = document.getElementById('pain-metric-2');
+            const b1 = document.getElementById('pain-bar-1');
+            const b2 = document.getElementById('pain-bar-2');
+
+            if (key === 'travel') {
+                logText.innerText = 'High daily loading without adequate joint tendon priming limits weighted dip and pull-up output and prevents connective remodeling.';
+                p1.innerText = '92%';
+                p2.innerText = '31%';
+                b1.style.width = '92%';
+                b2.style.width = '31%';
+            } else if (key === 'deficit') {
+                logText.innerText = 'All-out rowing/running sprint loads without calculated zone training crashes VO2 ceilings, causing chronic cardiorespiratory plateaus.';
+                p1.innerText = '84%';
+                p2.innerText = '15%';
+                b1.style.width = '84%';
+                b2.style.width = '15%';
+            } else {
+                logText.innerText = 'Combining high-load weighted calisthenics with high-volume track repeats blindly causes severe recovery crashes and CNS fatigue.';
+                p1.innerText = '78%';
+                p2.innerText = '44%';
+                b1.style.width = '78%';
+                b2.style.width = '44%';
+            }
+        }
+
+        // ==========================================
+        // 3D CARD TILT TRACKER
+        // ==========================================
+        function handleTilt(e, card) {
+            const rect = card.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            const midX = rect.width / 2;
+            const midY = rect.height / 2;
+            
+            // Generate coordinates for tilt perspective
+            const tiltX = (y - midY) / 12; 
+            const tiltY = -(x - midX) / 12; 
+
+            card.style.transform = `rotateX(${tiltX}deg) rotateY(${tiltY}deg) scale(1.02)`;
+        }
+
+        function resetTilt(card) {
+            card.style.transform = 'rotateX(0deg) rotateY(0deg) scale(1)';
+        }
+
+        // ==========================================
+        // DYNAMIC METABOLIC CALCULATION ENGINE
+        // ==========================================
+        function calculateMetabolicMetrics() {
+            const goal = document.getElementById('calc-goal').value;
+            const weightInput = document.getElementById('calc-weight');
+            const weight = parseFloat(weightInput.value) || 150;
+            const activity = document.getElementById('calc-activity').value;
+
+            // Simple boundary safeguards
+            if(weight < 70) return;
+
+            let multiplier = 13;
+            if (activity === 'moderate') multiplier = 16; // Lifted slightly to support heavy rowing/running output
+            if (activity === 'heavy') multiplier = 19;
+
+            let baseCalories = weight * multiplier;
+            let targetProtein = weight * 1.2; // Robust high-protein support for progressive weighted calisthenics
+            let targetFat = weight * 0.45;
+
+            if (goal === 'cut') {
+                baseCalories = Math.max(1200, baseCalories - 500);
+                targetFat = (baseCalories * 0.25) / 9;
+            } else if (goal === 'bulk') {
+                baseCalories = baseCalories + 450;
+                targetFat = (baseCalories * 0.3) / 9;
+            }
+
+            const targetCarbs = (baseCalories - ((targetProtein * 4) + (targetFat * 9))) / 4;
+
+            // Render calculations with clean transitions
+            document.getElementById('target-calories').innerText = Math.round(baseCalories).toLocaleString();
+            document.getElementById('target-protein').innerText = Math.round(targetProtein) + 'g';
+            document.getElementById('target-fat').innerText = Math.round(targetFat) + 'g';
+            document.getElementById('target-carbs').innerText = Math.round(Math.max(40, targetCarbs)) + 'g';
+        }
+
+        // ==========================================
+        // ACCORDION TOGGLE CONTROLS
+        // ==========================================
+        function toggleAccordion(btn) {
+            const panel = btn.nextElementSibling;
+            const icon = btn.querySelector('i');
+            
+            if (panel.style.maxHeight) {
+                panel.style.maxHeight = null;
+                icon.style.transform = 'rotate(0deg)';
+                btn.classList.remove('bg-white/5');
+            } else {
+                panel.style.maxHeight = panel.scrollHeight + "px";
+                icon.style.transform = 'rotate(180deg)';
+                btn.classList.add('bg-white/5');
+            }
+        }
+
+        // ==========================================
+        // MULTI-STEP LEAD INTAKE FLOW
+        // ==========================================
+        let currentStep = 1;
+
+        function goToStep(step) {
+            // Input metadata validation checks
+            if (step === 2 && currentStep === 1) {
+                const name = document.getElementById('form-name').value.trim();
+                const email = document.getElementById('form-email').value.trim();
+                if (!name || !email) {
+                    showInputAlert();
+                    return;
+                }
+            }
+
+            // Hide previous states
+            document.getElementById('step-1').classList.add('hidden');
+            document.getElementById('step-2').classList.add('hidden');
+            document.getElementById('step-3').classList.add('hidden');
+
+            // Render current selection
+            document.getElementById('step-' + step).classList.remove('hidden');
+
+            // Update Progress Bar Percentage Visuals
+            const progressPercentage = step === 1 ? '33%' : step === 2 ? '66%' : '100%';
+            document.getElementById('form-progress-bar').style.width = progressPercentage;
+
+            currentStep = step;
+        }
+
+        // Custom styled modern notification block
+        function showInputAlert() {
+            const notice = document.createElement('div');
+            notice.className = 'fixed bottom-5 right-5 z-50 bg-brand-red text-white font-bold text-xs uppercase px-6 py-4 rounded-xl shadow-neon-strong transform translate-y-10 opacity-0 transition-all duration-300';
+            notice.innerText = 'Identification Details Required Prior to Entry.';
+            document.body.appendChild(notice);
+            
+            setTimeout(() => {
+                notice.classList.remove('translate-y-10', 'opacity-0');
+            }, 50);
+
+            setTimeout(() => {
+                notice.classList.add('translate-y-10', 'opacity-0');
+                setTimeout(() => { notice.remove(); }, 300);
+            }, 3000);
+        }
+
+        function handleFormSubmission(event) {
+            event.preventDefault();
+            document.getElementById('step-3').classList.add('hidden');
+            document.getElementById('step-success').classList.remove('hidden');
+            document.getElementById('form-progress-bar').style.width = '100%';
+        }
+
+        // ==========================================
+        // MAGNETIC ATTRACTION ON PREMIUM ELEMENTS
+        // ==========================================
+        function initMagneticEffects() {
+            const links = document.querySelectorAll('.text-link-animated');
+            links.forEach(link => {
+                link.addEventListener('mousemove', function(e) {
+                    const rect = link.getBoundingClientRect();
+                    const x = e.clientX - rect.left - (rect.width/2);
+                    const y = e.clientY - rect.top - (rect.height/2);
+                    link.style.transform = `translate(${x * 0.15}px, ${y * 0.15}px)`;
+                });
+                link.addEventListener('mouseleave', function() {
+                    link.style.transform = '';
+                });
+            });
+        }
+    </script>
+</body>
+</html>
